@@ -5,7 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**zram_swap** | [**SystemKernelStateMemoryZramSwap**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemKernelStateMemoryZramSwap.md) |  | [optional] 
+**numa_balancing** | **str** |  | [optional] 
+**transparent_hugepages** | **str** |  | [optional] 
+**zram_swap** | [**SystemKernelStateMemoryZramSwap**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemKernelStateMemoryZramSwap.md) |  | [optional] 
 
 ## Example
 

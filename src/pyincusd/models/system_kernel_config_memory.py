@@ -28,9 +28,11 @@ class SystemKernelConfigMemory(BaseModel):
     """
     SystemKernelConfigMemory
     """ # noqa: E501
+    numa_balancing: Optional[StrictStr] = None
     persistent_hugepages: Optional[StrictInt] = None
+    transparent_hugepages: Optional[StrictStr] = None
     zram_swap_size: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["persistent_hugepages", "zram_swap_size"]
+    __properties: ClassVar[List[str]] = ["numa_balancing", "persistent_hugepages", "transparent_hugepages", "zram_swap_size"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,7 +85,9 @@ class SystemKernelConfigMemory(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "numa_balancing": obj.get("numa_balancing"),
             "persistent_hugepages": obj.get("persistent_hugepages"),
+            "transparent_hugepages": obj.get("transparent_hugepages"),
             "zram_swap_size": obj.get("zram_swap_size")
         })
         return _obj

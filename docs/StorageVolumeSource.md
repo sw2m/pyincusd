@@ -6,7 +6,7 @@ StorageVolumeSource represents the creation source for a new storage volume
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**backup** | [**BackupSource**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/BackupSource.md) |  | [optional] 
+**backup** | [**BackupSource**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/BackupSource.md) |  | [optional] 
 **certificate** | **str** | Certificate (for migration)  API extension: storage_api_remote_volume_handling | [optional] 
 **location** | **str** | What cluster member this record was found on  API extension: cluster_internal_custom_volume_copy | [optional] 
 **mode** | **str** | Whether to use pull or push mode (for migration)  API extension: storage_api_remote_volume_handling | [optional] 

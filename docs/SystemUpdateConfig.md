@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **auto_reboot** | **bool** |  | [optional] 
 **channel** | **str** |  | [optional] 
 **check_frequency** | **str** |  | [optional] 
-**maintenance_windows** | [**List[SystemUpdateMaintenanceWindow]**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemUpdateMaintenanceWindow.md) |  | [optional] 
+**maintenance_windows** | [**List[SystemUpdateMaintenanceWindow]**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemUpdateMaintenanceWindow.md) |  | [optional] 
+**skip_startup_check** | **bool** |  | [optional] 
 
 ## Example
 

@@ -6,10 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **available_spare** | **int** |  | [optional] 
+**crc_errors** | **int** |  | [optional] 
 **data_units_read** | **int** |  | [optional] 
 **data_units_written** | **int** |  | [optional] 
 **enabled** | **bool** |  | [optional] 
 **error** | **str** |  | [optional] 
+**media_errors** | **int** |  | [optional] 
 **passed** | **bool** |  | [optional] 
 **percentage_used** | **int** |  | [optional] 
 **power_on_hours** | **int** |  | [optional] 
@@ -17,6 +19,7 @@ Name | Type | Description | Notes
 **reallocated_sectors** | **int** |  | [optional] 
 **seek_error_rate** | **int** |  | [optional] 
 **temperature_celsius** | **int** |  | [optional] 
+**unsafe_shutdowns** | **int** |  | [optional] 
 
 ## Example
 

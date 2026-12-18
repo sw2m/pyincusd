@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from pyincusd.models.system_kernel_state_memory_zram_swap import SystemKernelStateMemoryZramSwap
 from typing import Optional, Set
@@ -29,8 +29,10 @@ class SystemKernelStateMemory(BaseModel):
     """
     SystemKernelStateMemory
     """ # noqa: E501
+    numa_balancing: Optional[StrictStr] = None
+    transparent_hugepages: Optional[StrictStr] = None
     zram_swap: Optional[SystemKernelStateMemoryZramSwap] = None
-    __properties: ClassVar[List[str]] = ["zram_swap"]
+    __properties: ClassVar[List[str]] = ["numa_balancing", "transparent_hugepages", "zram_swap"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,8 @@ class SystemKernelStateMemory(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "numa_balancing": obj.get("numa_balancing"),
+            "transparent_hugepages": obj.get("transparent_hugepages"),
             "zram_swap": SystemKernelStateMemoryZramSwap.from_dict(obj["zram_swap"]) if obj.get("zram_swap") is not None else None
         })
         return _obj

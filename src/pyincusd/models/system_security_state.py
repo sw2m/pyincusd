@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from pyincusd.models.system_security_encrypted_volume import SystemSecurityEncryptedVolume
 from pyincusd.models.system_security_secure_boot_certificate import SystemSecuritySecureBootCertificate
+from pyincusd.models.system_security_secure_boot_enrollment import SystemSecuritySecureBootEnrollment
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,11 +37,12 @@ class SystemSecurityState(BaseModel):
     pool_recovery_keys: Optional[Dict[str, StrictStr]] = None
     secure_boot_certificates: Optional[List[SystemSecuritySecureBootCertificate]] = None
     secure_boot_enabled: Optional[StrictBool] = None
+    secure_boot_pending_enrollment: Optional[SystemSecuritySecureBootEnrollment] = None
     system_state_is_trusted: Optional[StrictBool] = None
     system_state_status: Optional[StrictStr] = None
     tpm_public_key: Optional[StrictStr] = None
     tpm_status: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["drive_recovery_keys", "encrypted_volumes", "encryption_recovery_keys_retrieved", "pool_recovery_keys", "secure_boot_certificates", "secure_boot_enabled", "system_state_is_trusted", "system_state_status", "tpm_public_key", "tpm_status"]
+    __properties: ClassVar[List[str]] = ["drive_recovery_keys", "encrypted_volumes", "encryption_recovery_keys_retrieved", "pool_recovery_keys", "secure_boot_certificates", "secure_boot_enabled", "secure_boot_pending_enrollment", "system_state_is_trusted", "system_state_status", "tpm_public_key", "tpm_status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +95,9 @@ class SystemSecurityState(BaseModel):
             for _item_secure_boot_certificates in self.secure_boot_certificates:
                 _items.append(_item_secure_boot_certificates.to_dict() if _item_secure_boot_certificates is not None else None)
             _dict['secure_boot_certificates'] = _items
+        # override the default output from pydantic by calling `to_dict()` of secure_boot_pending_enrollment
+        if self.secure_boot_pending_enrollment:
+            _dict['secure_boot_pending_enrollment'] = self.secure_boot_pending_enrollment.to_dict()
         return _dict
 
     @classmethod
@@ -111,6 +116,7 @@ class SystemSecurityState(BaseModel):
             "pool_recovery_keys": obj.get("pool_recovery_keys"),
             "secure_boot_certificates": [SystemSecuritySecureBootCertificate.from_dict(_item) for _item in obj["secure_boot_certificates"]] if obj.get("secure_boot_certificates") is not None else None,
             "secure_boot_enabled": obj.get("secure_boot_enabled"),
+            "secure_boot_pending_enrollment": SystemSecuritySecureBootEnrollment.from_dict(obj["secure_boot_pending_enrollment"]) if obj.get("secure_boot_pending_enrollment") is not None else None,
             "system_state_is_trusted": obj.get("system_state_is_trusted"),
             "system_state_status": obj.get("system_state_status"),
             "tpm_public_key": obj.get("tpm_public_key"),

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **pool** | **str** | Storage pool in which the volume will reside | [optional] 
 **project** | **str** | Project in which the volume will reside | [optional] 
 **restore** | **str** | Name of a snapshot to restore  API extension: storage_api_volume_snapshots | [optional] 
-**source** | [**StorageVolumeSource**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/StorageVolumeSource.md) |  | [optional] 
+**source** | [**StorageVolumeSource**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/StorageVolumeSource.md) |  | [optional] 
 **type** | **str** | Volume type (container, custom, image or virtual-machine) | [optional] 
 
 ## Example

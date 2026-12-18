@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**clock** | [**SystemKernelStateClock**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemKernelStateClock.md) |  | [optional] 
-**memory** | [**SystemKernelStateMemory**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemKernelStateMemory.md) |  | [optional] 
+**clock** | [**SystemKernelStateClock**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemKernelStateClock.md) |  | [optional] 
+**memory** | [**SystemKernelStateMemory**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemKernelStateMemory.md) |  | [optional] 
 
 ## Example
 

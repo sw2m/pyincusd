@@ -29,7 +29,8 @@ class SystemKernelConfigCPU(BaseModel):
     SystemKernelConfigCPU
     """ # noqa: E501
     disable_thermal_protection: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["disable_thermal_protection"]
+    interrupt_balancing: Optional[StrictBool] = None
+    __properties: ClassVar[List[str]] = ["disable_thermal_protection", "interrupt_balancing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +83,8 @@ class SystemKernelConfigCPU(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "disable_thermal_protection": obj.get("disable_thermal_protection")
+            "disable_thermal_protection": obj.get("disable_thermal_protection"),
+            "interrupt_balancing": obj.get("interrupt_balancing")
         })
         return _obj
 

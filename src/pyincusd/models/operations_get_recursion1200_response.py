@@ -29,7 +29,7 @@ class OperationsGetRecursion1200Response(BaseModel):
     """
     Sync response
     """ # noqa: E501
-    metadata: Optional[List[Operation]] = Field(default=None, description="List of operations")
+    metadata: Optional[Dict[str, List[Operation]]] = Field(default=None, description="JSON object of operation statuses to operations")
     status: Optional[StrictStr] = Field(default=None, description="Status description", json_schema_extra={"examples": ["Success"]})
     status_code: Optional[StrictInt] = Field(default=None, description="Status code", json_schema_extra={"examples": [200]})
     type: Optional[StrictStr] = Field(default=None, description="Response type", json_schema_extra={"examples": ["sync"]})
@@ -74,12 +74,14 @@ class OperationsGetRecursion1200Response(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in metadata (list)
-        _items = []
+        # override the default output from pydantic by calling `to_dict()` of each value in metadata (dict of array)
+        _field_dict_of_array = {}
         if self.metadata:
-            for _item_metadata in self.metadata:
-                _items.append(_item_metadata.to_dict() if _item_metadata is not None else None)
-            _dict['metadata'] = _items
+            for _key_metadata in self.metadata:
+                _field_dict_of_array[_key_metadata] = [
+                    _item.to_dict() if _item is not None else None for _item in self.metadata[_key_metadata]
+                ] if self.metadata[_key_metadata] is not None else None
+            _dict['metadata'] = _field_dict_of_array
         return _dict
 
     @classmethod
@@ -92,7 +94,12 @@ class OperationsGetRecursion1200Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "metadata": [Operation.from_dict(_item) for _item in obj["metadata"]] if obj.get("metadata") is not None else None,
+            "metadata": {
+                _k: [Operation.from_dict(_item) for _item in _v] if _v is not None else None
+                for _k, _v in obj["metadata"].items()
+            }
+            if obj.get("metadata") is not None
+            else None,
             "status": obj.get("status"),
             "status_code": obj.get("status_code"),
             "type": obj.get("type")

@@ -5,7 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**numa_balancing** | **str** |  | [optional] 
 **persistent_hugepages** | **int** |  | [optional] 
+**transparent_hugepages** | **str** |  | [optional] 
 **zram_swap_size** | **str** |  | [optional] 
 
 ## Example

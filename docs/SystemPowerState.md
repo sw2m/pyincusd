@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cpu** | [**SystemPowerStateCPU**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemPowerStateCPU.md) |  | [optional] 
-**screen** | [**SystemPowerStateScreen**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemPowerStateScreen.md) |  | [optional] 
+**cpu** | [**SystemPowerStateCPU**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemPowerStateCPU.md) |  | [optional] 
+**screen** | [**SystemPowerStateScreen**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemPowerStateScreen.md) |  | [optional] 
 
 ## Example
 

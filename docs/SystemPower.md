@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**config** | [**SystemPowerConfig**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemPowerConfig.md) |  | [optional] 
-**state** | [**SystemPowerState**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemPowerState.md) |  | [optional] 
+**config** | [**SystemPowerConfig**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemPowerConfig.md) |  | [optional] 
+**state** | [**SystemPowerState**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemPowerState.md) |  | [optional] 
 
 ## Example
 

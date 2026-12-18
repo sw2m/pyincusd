@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "7.7.0"
+__version__ = "7.8.0"
 
 # Define package exports
 __all__ = [
@@ -50,6 +50,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "AccessEntry",
     "ApiGet200Response",
     "ApplicationAction",
@@ -87,6 +94,9 @@ __all__ = [
     "ClusterMembersGetRecursion1200Response",
     "ClusterMembersPost",
     "ClusterPut",
+    "DebugInterrupt",
+    "DebugInterrupts",
+    "DebugInterruptsCPU",
     "DebugKernel",
     "DebugKernelModule",
     "DebugLVM",
@@ -95,8 +105,14 @@ __all__ = [
     "DebugNetworkRoutes",
     "DebugNetworkSpeedTest",
     "DebugNetworkTrace",
+    "DebugPower",
+    "DebugPowerFrequency",
+    "DebugPowerIdleState",
     "DebugReport",
     "DebugReportMetric",
+    "DebugStorageLatency",
+    "DebugStorageLatencyBucket",
+    "DebugStorageLatencyOperation",
     "DebugStorageTrace",
     "Event",
     "Image",
@@ -367,12 +383,12 @@ __all__ = [
     "StoragePoolPut",
     "StoragePoolResources200Response",
     "StoragePoolState",
+    "StoragePoolVolumeSnapshotTypeStateGet200Response",
     "StoragePoolVolumeTypeBitmapGet200Response",
     "StoragePoolVolumeTypeBitmapsGet200Response",
     "StoragePoolVolumeTypeBitmapsGetRecursion1200Response",
     "StoragePoolVolumeTypeGet200Response",
     "StoragePoolVolumeTypeGetRecursion1200Response",
-    "StoragePoolVolumeTypeStateGet200Response",
     "StoragePoolVolumesGet200Response",
     "StoragePoolVolumesTypeBackupGet200Response",
     "StoragePoolVolumesTypeBackupsGet200Response",
@@ -439,6 +455,8 @@ __all__ = [
     "SystemNetworkLACPState",
     "SystemNetworkLLDPState",
     "SystemNetworkLink",
+    "SystemNetworkLoopback",
+    "SystemNetworkLoopbackDNS",
     "SystemNetworkProxy",
     "SystemNetworkProxyRule",
     "SystemNetworkProxyServer",
@@ -465,10 +483,14 @@ __all__ = [
     "SystemSecurityConfig",
     "SystemSecurityEncryptedVolume",
     "SystemSecuritySecureBootCertificate",
+    "SystemSecuritySecureBootEnrollment",
     "SystemSecurityState",
     "SystemStorage",
     "SystemStorageConfig",
+    "SystemStorageDeviceRule",
+    "SystemStorageDeviceRuleMatch",
     "SystemStorageDrive",
+    "SystemStorageDriveQueue",
     "SystemStorageDriveSMART",
     "SystemStorageEncrypt",
     "SystemStorageImportEncryptedDrive",
@@ -526,6 +548,13 @@ from pyincusd.exceptions import ApiValueError as ApiValueError
 from pyincusd.exceptions import ApiKeyError as ApiKeyError
 from pyincusd.exceptions import ApiAttributeError as ApiAttributeError
 from pyincusd.exceptions import ApiException as ApiException
+from pyincusd.exceptions import BadRequestException as BadRequestException
+from pyincusd.exceptions import NotFoundException as NotFoundException
+from pyincusd.exceptions import UnauthorizedException as UnauthorizedException
+from pyincusd.exceptions import ForbiddenException as ForbiddenException
+from pyincusd.exceptions import ServiceException as ServiceException
+from pyincusd.exceptions import ConflictException as ConflictException
+from pyincusd.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from pyincusd.models.access_entry import AccessEntry as AccessEntry
@@ -565,6 +594,9 @@ from pyincusd.models.cluster_members_get200_response import ClusterMembersGet200
 from pyincusd.models.cluster_members_get_recursion1200_response import ClusterMembersGetRecursion1200Response as ClusterMembersGetRecursion1200Response
 from pyincusd.models.cluster_members_post import ClusterMembersPost as ClusterMembersPost
 from pyincusd.models.cluster_put import ClusterPut as ClusterPut
+from pyincusd.models.debug_interrupt import DebugInterrupt as DebugInterrupt
+from pyincusd.models.debug_interrupts import DebugInterrupts as DebugInterrupts
+from pyincusd.models.debug_interrupts_cpu import DebugInterruptsCPU as DebugInterruptsCPU
 from pyincusd.models.debug_kernel import DebugKernel as DebugKernel
 from pyincusd.models.debug_kernel_module import DebugKernelModule as DebugKernelModule
 from pyincusd.models.debug_lvm import DebugLVM as DebugLVM
@@ -573,8 +605,14 @@ from pyincusd.models.debug_network_ping import DebugNetworkPing as DebugNetworkP
 from pyincusd.models.debug_network_routes import DebugNetworkRoutes as DebugNetworkRoutes
 from pyincusd.models.debug_network_speed_test import DebugNetworkSpeedTest as DebugNetworkSpeedTest
 from pyincusd.models.debug_network_trace import DebugNetworkTrace as DebugNetworkTrace
+from pyincusd.models.debug_power import DebugPower as DebugPower
+from pyincusd.models.debug_power_frequency import DebugPowerFrequency as DebugPowerFrequency
+from pyincusd.models.debug_power_idle_state import DebugPowerIdleState as DebugPowerIdleState
 from pyincusd.models.debug_report import DebugReport as DebugReport
 from pyincusd.models.debug_report_metric import DebugReportMetric as DebugReportMetric
+from pyincusd.models.debug_storage_latency import DebugStorageLatency as DebugStorageLatency
+from pyincusd.models.debug_storage_latency_bucket import DebugStorageLatencyBucket as DebugStorageLatencyBucket
+from pyincusd.models.debug_storage_latency_operation import DebugStorageLatencyOperation as DebugStorageLatencyOperation
 from pyincusd.models.debug_storage_trace import DebugStorageTrace as DebugStorageTrace
 from pyincusd.models.event import Event as Event
 from pyincusd.models.image import Image as Image
@@ -845,12 +883,12 @@ from pyincusd.models.storage_pool_get200_response import StoragePoolGet200Respon
 from pyincusd.models.storage_pool_put import StoragePoolPut as StoragePoolPut
 from pyincusd.models.storage_pool_resources200_response import StoragePoolResources200Response as StoragePoolResources200Response
 from pyincusd.models.storage_pool_state import StoragePoolState as StoragePoolState
+from pyincusd.models.storage_pool_volume_snapshot_type_state_get200_response import StoragePoolVolumeSnapshotTypeStateGet200Response as StoragePoolVolumeSnapshotTypeStateGet200Response
 from pyincusd.models.storage_pool_volume_type_bitmap_get200_response import StoragePoolVolumeTypeBitmapGet200Response as StoragePoolVolumeTypeBitmapGet200Response
 from pyincusd.models.storage_pool_volume_type_bitmaps_get200_response import StoragePoolVolumeTypeBitmapsGet200Response as StoragePoolVolumeTypeBitmapsGet200Response
 from pyincusd.models.storage_pool_volume_type_bitmaps_get_recursion1200_response import StoragePoolVolumeTypeBitmapsGetRecursion1200Response as StoragePoolVolumeTypeBitmapsGetRecursion1200Response
 from pyincusd.models.storage_pool_volume_type_get200_response import StoragePoolVolumeTypeGet200Response as StoragePoolVolumeTypeGet200Response
 from pyincusd.models.storage_pool_volume_type_get_recursion1200_response import StoragePoolVolumeTypeGetRecursion1200Response as StoragePoolVolumeTypeGetRecursion1200Response
-from pyincusd.models.storage_pool_volume_type_state_get200_response import StoragePoolVolumeTypeStateGet200Response as StoragePoolVolumeTypeStateGet200Response
 from pyincusd.models.storage_pool_volumes_get200_response import StoragePoolVolumesGet200Response as StoragePoolVolumesGet200Response
 from pyincusd.models.storage_pool_volumes_type_backup_get200_response import StoragePoolVolumesTypeBackupGet200Response as StoragePoolVolumesTypeBackupGet200Response
 from pyincusd.models.storage_pool_volumes_type_backups_get200_response import StoragePoolVolumesTypeBackupsGet200Response as StoragePoolVolumesTypeBackupsGet200Response
@@ -917,6 +955,8 @@ from pyincusd.models.system_network_interface_stats import SystemNetworkInterfac
 from pyincusd.models.system_network_lacp_state import SystemNetworkLACPState as SystemNetworkLACPState
 from pyincusd.models.system_network_lldp_state import SystemNetworkLLDPState as SystemNetworkLLDPState
 from pyincusd.models.system_network_link import SystemNetworkLink as SystemNetworkLink
+from pyincusd.models.system_network_loopback import SystemNetworkLoopback as SystemNetworkLoopback
+from pyincusd.models.system_network_loopback_dns import SystemNetworkLoopbackDNS as SystemNetworkLoopbackDNS
 from pyincusd.models.system_network_proxy import SystemNetworkProxy as SystemNetworkProxy
 from pyincusd.models.system_network_proxy_rule import SystemNetworkProxyRule as SystemNetworkProxyRule
 from pyincusd.models.system_network_proxy_server import SystemNetworkProxyServer as SystemNetworkProxyServer
@@ -943,10 +983,14 @@ from pyincusd.models.system_security import SystemSecurity as SystemSecurity
 from pyincusd.models.system_security_config import SystemSecurityConfig as SystemSecurityConfig
 from pyincusd.models.system_security_encrypted_volume import SystemSecurityEncryptedVolume as SystemSecurityEncryptedVolume
 from pyincusd.models.system_security_secure_boot_certificate import SystemSecuritySecureBootCertificate as SystemSecuritySecureBootCertificate
+from pyincusd.models.system_security_secure_boot_enrollment import SystemSecuritySecureBootEnrollment as SystemSecuritySecureBootEnrollment
 from pyincusd.models.system_security_state import SystemSecurityState as SystemSecurityState
 from pyincusd.models.system_storage import SystemStorage as SystemStorage
 from pyincusd.models.system_storage_config import SystemStorageConfig as SystemStorageConfig
+from pyincusd.models.system_storage_device_rule import SystemStorageDeviceRule as SystemStorageDeviceRule
+from pyincusd.models.system_storage_device_rule_match import SystemStorageDeviceRuleMatch as SystemStorageDeviceRuleMatch
 from pyincusd.models.system_storage_drive import SystemStorageDrive as SystemStorageDrive
+from pyincusd.models.system_storage_drive_queue import SystemStorageDriveQueue as SystemStorageDriveQueue
 from pyincusd.models.system_storage_drive_smart import SystemStorageDriveSMART as SystemStorageDriveSMART
 from pyincusd.models.system_storage_encrypt import SystemStorageEncrypt as SystemStorageEncrypt
 from pyincusd.models.system_storage_import_encrypted_drive import SystemStorageImportEncryptedDrive as SystemStorageImportEncryptedDrive

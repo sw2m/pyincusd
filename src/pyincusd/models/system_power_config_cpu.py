@@ -29,8 +29,11 @@ class SystemPowerConfigCPU(BaseModel):
     SystemPowerConfigCPU
     """ # noqa: E501
     energy_performance_preference: Optional[StrictStr] = None
+    frequency_boosting: Optional[StrictStr] = None
+    halt_polling: Optional[StrictStr] = None
+    max_idle_state: Optional[StrictStr] = None
     scaling_governor: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["energy_performance_preference", "scaling_governor"]
+    __properties: ClassVar[List[str]] = ["energy_performance_preference", "frequency_boosting", "halt_polling", "max_idle_state", "scaling_governor"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +87,9 @@ class SystemPowerConfigCPU(BaseModel):
 
         _obj = cls.model_validate({
             "energy_performance_preference": obj.get("energy_performance_preference"),
+            "frequency_boosting": obj.get("frequency_boosting"),
+            "halt_polling": obj.get("halt_polling"),
+            "max_idle_state": obj.get("max_idle_state"),
             "scaling_governor": obj.get("scaling_governor")
         })
         return _obj

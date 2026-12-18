@@ -33,7 +33,8 @@ class SystemUpdateConfig(BaseModel):
     channel: Optional[StrictStr] = None
     check_frequency: Optional[StrictStr] = None
     maintenance_windows: Optional[List[SystemUpdateMaintenanceWindow]] = None
-    __properties: ClassVar[List[str]] = ["auto_reboot", "channel", "check_frequency", "maintenance_windows"]
+    skip_startup_check: Optional[StrictBool] = None
+    __properties: ClassVar[List[str]] = ["auto_reboot", "channel", "check_frequency", "maintenance_windows", "skip_startup_check"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,7 +96,8 @@ class SystemUpdateConfig(BaseModel):
             "auto_reboot": obj.get("auto_reboot"),
             "channel": obj.get("channel"),
             "check_frequency": obj.get("check_frequency"),
-            "maintenance_windows": [SystemUpdateMaintenanceWindow.from_dict(_item) for _item in obj["maintenance_windows"]] if obj.get("maintenance_windows") is not None else None
+            "maintenance_windows": [SystemUpdateMaintenanceWindow.from_dict(_item) for _item in obj["maintenance_windows"]] if obj.get("maintenance_windows") is not None else None,
+            "skip_startup_check": obj.get("skip_startup_check")
         })
         return _obj
 

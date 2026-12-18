@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **disable_thermal_protection** | **bool** |  | [optional] 
+**interrupt_balancing** | **bool** |  | [optional] 
 
 ## Example
 

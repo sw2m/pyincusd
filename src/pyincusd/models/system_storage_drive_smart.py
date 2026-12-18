@@ -29,10 +29,12 @@ class SystemStorageDriveSMART(BaseModel):
     SystemStorageDriveSMART
     """ # noqa: E501
     available_spare: Optional[StrictInt] = None
+    crc_errors: Optional[StrictInt] = None
     data_units_read: Optional[StrictInt] = None
     data_units_written: Optional[StrictInt] = None
     enabled: Optional[StrictBool] = None
     error: Optional[StrictStr] = None
+    media_errors: Optional[StrictInt] = None
     passed: Optional[StrictBool] = None
     percentage_used: Optional[StrictInt] = None
     power_on_hours: Optional[StrictInt] = None
@@ -40,7 +42,8 @@ class SystemStorageDriveSMART(BaseModel):
     reallocated_sectors: Optional[StrictInt] = None
     seek_error_rate: Optional[StrictInt] = None
     temperature_celsius: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["available_spare", "data_units_read", "data_units_written", "enabled", "error", "passed", "percentage_used", "power_on_hours", "raw_read_error_rate", "reallocated_sectors", "seek_error_rate", "temperature_celsius"]
+    unsafe_shutdowns: Optional[StrictInt] = None
+    __properties: ClassVar[List[str]] = ["available_spare", "crc_errors", "data_units_read", "data_units_written", "enabled", "error", "media_errors", "passed", "percentage_used", "power_on_hours", "raw_read_error_rate", "reallocated_sectors", "seek_error_rate", "temperature_celsius", "unsafe_shutdowns"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,17 +97,20 @@ class SystemStorageDriveSMART(BaseModel):
 
         _obj = cls.model_validate({
             "available_spare": obj.get("available_spare"),
+            "crc_errors": obj.get("crc_errors"),
             "data_units_read": obj.get("data_units_read"),
             "data_units_written": obj.get("data_units_written"),
             "enabled": obj.get("enabled"),
             "error": obj.get("error"),
+            "media_errors": obj.get("media_errors"),
             "passed": obj.get("passed"),
             "percentage_used": obj.get("percentage_used"),
             "power_on_hours": obj.get("power_on_hours"),
             "raw_read_error_rate": obj.get("raw_read_error_rate"),
             "reallocated_sectors": obj.get("reallocated_sectors"),
             "seek_error_rate": obj.get("seek_error_rate"),
-            "temperature_celsius": obj.get("temperature_celsius")
+            "temperature_celsius": obj.get("temperature_celsius"),
+            "unsafe_shutdowns": obj.get("unsafe_shutdowns")
         })
         return _obj
 

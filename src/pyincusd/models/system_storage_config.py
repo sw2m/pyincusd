@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from pyincusd.models.system_storage_device_rule import SystemStorageDeviceRule
 from pyincusd.models.system_storage_pool import SystemStoragePool
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,10 +30,11 @@ class SystemStorageConfig(BaseModel):
     """
     SystemStorageConfig
     """ # noqa: E501
+    device_rules: Optional[List[SystemStorageDeviceRule]] = Field(default=None, description="Overrides for the request queue settings of matching drives, applied in order.")
     pools: Optional[List[SystemStoragePool]] = None
     scrub_schedule: Optional[StrictStr] = None
     trim_schedule: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["pools", "scrub_schedule", "trim_schedule"]
+    __properties: ClassVar[List[str]] = ["device_rules", "pools", "scrub_schedule", "trim_schedule"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +75,12 @@ class SystemStorageConfig(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in device_rules (list)
+        _items = []
+        if self.device_rules:
+            for _item_device_rules in self.device_rules:
+                _items.append(_item_device_rules.to_dict() if _item_device_rules is not None else None)
+            _dict['device_rules'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pools (list)
         _items = []
         if self.pools:
@@ -91,6 +99,7 @@ class SystemStorageConfig(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "device_rules": [SystemStorageDeviceRule.from_dict(_item) for _item in obj["device_rules"]] if obj.get("device_rules") is not None else None,
             "pools": [SystemStoragePool.from_dict(_item) for _item in obj["pools"]] if obj.get("pools") is not None else None,
             "scrub_schedule": obj.get("scrub_schedule"),
             "trim_schedule": obj.get("trim_schedule")

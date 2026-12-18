@@ -15,10 +15,12 @@ Name | Type | Description | Notes
 **model_family** | **str** |  | [optional] 
 **model_name** | **str** |  | [optional] 
 **multipath** | **bool** |  | [optional] 
+**queue** | [**SystemStorageDriveQueue**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemStorageDriveQueue.md) |  | [optional] 
 **remote** | **bool** |  | [optional] 
 **removable** | **bool** |  | [optional] 
 **serial_number** | **str** |  | [optional] 
-**smart** | [**SystemStorageDriveSMART**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemStorageDriveSMART.md) |  | [optional] 
+**smart** | [**SystemStorageDriveSMART**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemStorageDriveSMART.md) |  | [optional] 
+**transport** | **str** |  | [optional] 
 **wwn** | **str** |  | [optional] 
 **wwn_id** | **str** |  | [optional] 
 

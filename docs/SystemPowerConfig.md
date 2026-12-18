@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cpu** | [**SystemPowerConfigCPU**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemPowerConfigCPU.md) |  | [optional] 
-**screen** | [**SystemPowerConfigScreen**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemPowerConfigScreen.md) |  | [optional] 
+**cpu** | [**SystemPowerConfigCPU**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemPowerConfigCPU.md) |  | [optional] 
+**screen** | [**SystemPowerConfigScreen**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemPowerConfigScreen.md) |  | [optional] 
 
 ## Example
 

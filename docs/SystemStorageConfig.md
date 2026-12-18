@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**pools** | [**List[SystemStoragePool]**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/SystemStoragePool.md) |  | [optional] 
+**device_rules** | [**List[SystemStorageDeviceRule]**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemStorageDeviceRule.md) | Overrides for the request queue settings of matching drives, applied in order. | [optional] 
+**pools** | [**List[SystemStoragePool]**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/SystemStoragePool.md) |  | [optional] 
 **scrub_schedule** | **str** |  | [optional] 
 **trim_schedule** | **str** |  | [optional] 
 

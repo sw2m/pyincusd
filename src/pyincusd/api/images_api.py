@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictBytes, StrictStr
-from typing import List, Optional, Tuple, Union
+from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
 from pyincusd.models.certificates_post202_response import CertificatesPost202Response
 from pyincusd.models.image_alias_get200_response import ImageAliasGet200Response
@@ -6454,11 +6454,11 @@ class ImagesApi:
         project: Annotated[Optional[StrictStr], Field(description="Project name")] = None,
         x_incus_secret: Annotated[Optional[StrictStr], Field(description="Push secret for server to server communication")] = None,
         x_incus_fingerprint: Annotated[Optional[StrictStr], Field(description="Expected fingerprint when pushing a raw image")] = None,
-        x_incus_aliases: Annotated[Optional[List[StrictStr]], Field(description="List of aliases to assign")] = None,
+        x_incus_aliases: Annotated[Optional[StrictStr], Field(description="Aliases to create, URL encoded as repeated \"alias\" keys with optional \"description\" keys in the same order (a single plain alias name is also accepted)")] = None,
         x_incus_properties: Annotated[Optional[StrictStr], Field(description="Descriptive properties (URL encoded)")] = None,
         x_incus_public: Annotated[Optional[StrictBool], Field(description="Whether the image is available to unauthenticated users")] = None,
         x_incus_filename: Annotated[Optional[StrictStr], Field(description="Original filename of the image")] = None,
-        x_incus_profiles: Annotated[Optional[List[StrictStr]], Field(description="List of profiles to use")] = None,
+        x_incus_profiles: Annotated[Optional[StrictStr], Field(description="Profiles to apply, URL encoded as repeated \"profile\" keys (a single plain profile name is also accepted)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6486,16 +6486,16 @@ class ImagesApi:
         :type x_incus_secret: str
         :param x_incus_fingerprint: Expected fingerprint when pushing a raw image
         :type x_incus_fingerprint: str
-        :param x_incus_aliases: List of aliases to assign
-        :type x_incus_aliases: List[str]
+        :param x_incus_aliases: Aliases to create, URL encoded as repeated \"alias\" keys with optional \"description\" keys in the same order (a single plain alias name is also accepted)
+        :type x_incus_aliases: str
         :param x_incus_properties: Descriptive properties (URL encoded)
         :type x_incus_properties: str
         :param x_incus_public: Whether the image is available to unauthenticated users
         :type x_incus_public: bool
         :param x_incus_filename: Original filename of the image
         :type x_incus_filename: str
-        :param x_incus_profiles: List of profiles to use
-        :type x_incus_profiles: List[str]
+        :param x_incus_profiles: Profiles to apply, URL encoded as repeated \"profile\" keys (a single plain profile name is also accepted)
+        :type x_incus_profiles: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6562,11 +6562,11 @@ class ImagesApi:
         project: Annotated[Optional[StrictStr], Field(description="Project name")] = None,
         x_incus_secret: Annotated[Optional[StrictStr], Field(description="Push secret for server to server communication")] = None,
         x_incus_fingerprint: Annotated[Optional[StrictStr], Field(description="Expected fingerprint when pushing a raw image")] = None,
-        x_incus_aliases: Annotated[Optional[List[StrictStr]], Field(description="List of aliases to assign")] = None,
+        x_incus_aliases: Annotated[Optional[StrictStr], Field(description="Aliases to create, URL encoded as repeated \"alias\" keys with optional \"description\" keys in the same order (a single plain alias name is also accepted)")] = None,
         x_incus_properties: Annotated[Optional[StrictStr], Field(description="Descriptive properties (URL encoded)")] = None,
         x_incus_public: Annotated[Optional[StrictBool], Field(description="Whether the image is available to unauthenticated users")] = None,
         x_incus_filename: Annotated[Optional[StrictStr], Field(description="Original filename of the image")] = None,
-        x_incus_profiles: Annotated[Optional[List[StrictStr]], Field(description="List of profiles to use")] = None,
+        x_incus_profiles: Annotated[Optional[StrictStr], Field(description="Profiles to apply, URL encoded as repeated \"profile\" keys (a single plain profile name is also accepted)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6594,16 +6594,16 @@ class ImagesApi:
         :type x_incus_secret: str
         :param x_incus_fingerprint: Expected fingerprint when pushing a raw image
         :type x_incus_fingerprint: str
-        :param x_incus_aliases: List of aliases to assign
-        :type x_incus_aliases: List[str]
+        :param x_incus_aliases: Aliases to create, URL encoded as repeated \"alias\" keys with optional \"description\" keys in the same order (a single plain alias name is also accepted)
+        :type x_incus_aliases: str
         :param x_incus_properties: Descriptive properties (URL encoded)
         :type x_incus_properties: str
         :param x_incus_public: Whether the image is available to unauthenticated users
         :type x_incus_public: bool
         :param x_incus_filename: Original filename of the image
         :type x_incus_filename: str
-        :param x_incus_profiles: List of profiles to use
-        :type x_incus_profiles: List[str]
+        :param x_incus_profiles: Profiles to apply, URL encoded as repeated \"profile\" keys (a single plain profile name is also accepted)
+        :type x_incus_profiles: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6670,11 +6670,11 @@ class ImagesApi:
         project: Annotated[Optional[StrictStr], Field(description="Project name")] = None,
         x_incus_secret: Annotated[Optional[StrictStr], Field(description="Push secret for server to server communication")] = None,
         x_incus_fingerprint: Annotated[Optional[StrictStr], Field(description="Expected fingerprint when pushing a raw image")] = None,
-        x_incus_aliases: Annotated[Optional[List[StrictStr]], Field(description="List of aliases to assign")] = None,
+        x_incus_aliases: Annotated[Optional[StrictStr], Field(description="Aliases to create, URL encoded as repeated \"alias\" keys with optional \"description\" keys in the same order (a single plain alias name is also accepted)")] = None,
         x_incus_properties: Annotated[Optional[StrictStr], Field(description="Descriptive properties (URL encoded)")] = None,
         x_incus_public: Annotated[Optional[StrictBool], Field(description="Whether the image is available to unauthenticated users")] = None,
         x_incus_filename: Annotated[Optional[StrictStr], Field(description="Original filename of the image")] = None,
-        x_incus_profiles: Annotated[Optional[List[StrictStr]], Field(description="List of profiles to use")] = None,
+        x_incus_profiles: Annotated[Optional[StrictStr], Field(description="Profiles to apply, URL encoded as repeated \"profile\" keys (a single plain profile name is also accepted)")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6702,16 +6702,16 @@ class ImagesApi:
         :type x_incus_secret: str
         :param x_incus_fingerprint: Expected fingerprint when pushing a raw image
         :type x_incus_fingerprint: str
-        :param x_incus_aliases: List of aliases to assign
-        :type x_incus_aliases: List[str]
+        :param x_incus_aliases: Aliases to create, URL encoded as repeated \"alias\" keys with optional \"description\" keys in the same order (a single plain alias name is also accepted)
+        :type x_incus_aliases: str
         :param x_incus_properties: Descriptive properties (URL encoded)
         :type x_incus_properties: str
         :param x_incus_public: Whether the image is available to unauthenticated users
         :type x_incus_public: bool
         :param x_incus_filename: Original filename of the image
         :type x_incus_filename: str
-        :param x_incus_profiles: List of profiles to use
-        :type x_incus_profiles: List[str]
+        :param x_incus_profiles: Profiles to apply, URL encoded as repeated \"profile\" keys (a single plain profile name is also accepted)
+        :type x_incus_profiles: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6787,8 +6787,6 @@ class ImagesApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'X-Incus-aliases': 'csv',
-            'X-Incus-profiles': 'csv',
         }
 
         _path_params: Dict[str, str] = {}

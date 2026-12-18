@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **profiles** | **List[str]** | List of profiles applied to the instance.  API extension: instance_move_config | [optional] 
 **project** | **str** | Target project for local cross-project move  API extension: instance_project_move | [optional] 
 **refresh** | **bool** | Whether to transfer a running instance incrementally  API extension: instance_refresh_migration | [optional] 
-**target** | [**InstancePostTarget**](https://github.com/anonhostpi/pyincusd/blob/v7.7.0/docs/InstancePostTarget.md) |  | [optional] 
+**target** | [**InstancePostTarget**](https://github.com/anonhostpi/pyincusd/blob/v7.8.0/docs/InstancePostTarget.md) |  | [optional] 
 
 ## Example
 

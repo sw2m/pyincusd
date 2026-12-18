@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from pyincusd.models.system_network_bond import SystemNetworkBond
 from pyincusd.models.system_network_dns import SystemNetworkDNS
 from pyincusd.models.system_network_interface import SystemNetworkInterface
+from pyincusd.models.system_network_loopback import SystemNetworkLoopback
 from pyincusd.models.system_network_proxy import SystemNetworkProxy
 from pyincusd.models.system_network_time import SystemNetworkTime
 from pyincusd.models.system_network_vlan import SystemNetworkVLAN
@@ -41,11 +42,12 @@ class SystemNetworkConfig(BaseModel):
     dns: Optional[SystemNetworkDNS] = None
     ignore_service_checks: Optional[StrictBool] = Field(default=None, description="If true, when bringing up the network don't wait for DNS and NTP to be configured and available before continuing. Most systems shouldn't need to set this, and when enabled initial update checks may fail due to being unable to resolve hostnames.")
     interfaces: Optional[List[SystemNetworkInterface]] = None
+    loopbacks: Optional[List[SystemNetworkLoopback]] = None
     proxy: Optional[SystemNetworkProxy] = None
     time: Optional[SystemNetworkTime] = None
     vlans: Optional[List[SystemNetworkVLAN]] = None
     wireguard: Optional[List[SystemNetworkWireguard]] = None
-    __properties: ClassVar[List[str]] = ["bonds", "confirmation_timeout", "default_confirmation_timeout", "dns", "ignore_service_checks", "interfaces", "proxy", "time", "vlans", "wireguard"]
+    __properties: ClassVar[List[str]] = ["bonds", "confirmation_timeout", "default_confirmation_timeout", "dns", "ignore_service_checks", "interfaces", "loopbacks", "proxy", "time", "vlans", "wireguard"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +103,12 @@ class SystemNetworkConfig(BaseModel):
             for _item_interfaces in self.interfaces:
                 _items.append(_item_interfaces.to_dict() if _item_interfaces is not None else None)
             _dict['interfaces'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in loopbacks (list)
+        _items = []
+        if self.loopbacks:
+            for _item_loopbacks in self.loopbacks:
+                _items.append(_item_loopbacks.to_dict() if _item_loopbacks is not None else None)
+            _dict['loopbacks'] = _items
         # override the default output from pydantic by calling `to_dict()` of proxy
         if self.proxy:
             _dict['proxy'] = self.proxy.to_dict()
@@ -137,6 +145,7 @@ class SystemNetworkConfig(BaseModel):
             "dns": SystemNetworkDNS.from_dict(obj["dns"]) if obj.get("dns") is not None else None,
             "ignore_service_checks": obj.get("ignore_service_checks"),
             "interfaces": [SystemNetworkInterface.from_dict(_item) for _item in obj["interfaces"]] if obj.get("interfaces") is not None else None,
+            "loopbacks": [SystemNetworkLoopback.from_dict(_item) for _item in obj["loopbacks"]] if obj.get("loopbacks") is not None else None,
             "proxy": SystemNetworkProxy.from_dict(obj["proxy"]) if obj.get("proxy") is not None else None,
             "time": SystemNetworkTime.from_dict(obj["time"]) if obj.get("time") is not None else None,
             "vlans": [SystemNetworkVLAN.from_dict(_item) for _item in obj["vlans"]] if obj.get("vlans") is not None else None,

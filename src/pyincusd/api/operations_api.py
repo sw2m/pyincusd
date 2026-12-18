@@ -2091,7 +2091,7 @@ class OperationsApi:
     ) -> OperationsGetRecursion1200Response:
         """Get the operations
 
-        Returns a list of operations (structs).
+        Returns the operations (structs), grouped by status.
 
         :param project: Project name
         :type project: str
@@ -2167,7 +2167,7 @@ class OperationsApi:
     ) -> ApiResponse[OperationsGetRecursion1200Response]:
         """Get the operations
 
-        Returns a list of operations (structs).
+        Returns the operations (structs), grouped by status.
 
         :param project: Project name
         :type project: str
@@ -2243,7 +2243,7 @@ class OperationsApi:
     ) -> RESTResponseType:
         """Get the operations
 
-        Returns a list of operations (structs).
+        Returns the operations (structs), grouped by status.
 
         :param project: Project name
         :type project: str

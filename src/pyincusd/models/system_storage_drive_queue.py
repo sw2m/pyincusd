@@ -18,22 +18,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from pyincusd.models.storage_volume_state import StorageVolumeState
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class StoragePoolVolumeTypeStateGet200Response(BaseModel):
+class SystemStorageDriveQueue(BaseModel):
     """
-    Sync response
+    SystemStorageDriveQueue
     """ # noqa: E501
-    metadata: Optional[StorageVolumeState] = None
-    status: Optional[StrictStr] = Field(default=None, description="Status description", json_schema_extra={"examples": ["Success"]})
-    status_code: Optional[StrictInt] = Field(default=None, description="Status code", json_schema_extra={"examples": [200]})
-    type: Optional[StrictStr] = Field(default=None, description="Response type", json_schema_extra={"examples": ["sync"]})
-    __properties: ClassVar[List[str]] = ["metadata", "status", "status_code", "type"]
+    fua: Optional[StrictBool] = None
+    max_sectors_kb: Optional[StrictInt] = None
+    nr_requests: Optional[StrictInt] = None
+    queue_depth: Optional[StrictInt] = None
+    rotational: Optional[StrictBool] = None
+    rq_affinity: Optional[StrictInt] = None
+    scheduler: Optional[StrictStr] = None
+    write_cache: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["fua", "max_sectors_kb", "nr_requests", "queue_depth", "rotational", "rq_affinity", "scheduler", "write_cache"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -53,7 +56,7 @@ class StoragePoolVolumeTypeStateGet200Response(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of StoragePoolVolumeTypeStateGet200Response from a JSON string"""
+        """Create an instance of SystemStorageDriveQueue from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,14 +77,11 @@ class StoragePoolVolumeTypeStateGet200Response(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of metadata
-        if self.metadata:
-            _dict['metadata'] = self.metadata.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of StoragePoolVolumeTypeStateGet200Response from a dict"""
+        """Create an instance of SystemStorageDriveQueue from a dict"""
         if obj is None:
             return None
 
@@ -89,10 +89,14 @@ class StoragePoolVolumeTypeStateGet200Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "metadata": StorageVolumeState.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
-            "status": obj.get("status"),
-            "status_code": obj.get("status_code"),
-            "type": obj.get("type")
+            "fua": obj.get("fua"),
+            "max_sectors_kb": obj.get("max_sectors_kb"),
+            "nr_requests": obj.get("nr_requests"),
+            "queue_depth": obj.get("queue_depth"),
+            "rotational": obj.get("rotational"),
+            "rq_affinity": obj.get("rq_affinity"),
+            "scheduler": obj.get("scheduler"),
+            "write_cache": obj.get("write_cache")
         })
         return _obj
 

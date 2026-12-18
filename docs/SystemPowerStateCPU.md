@@ -5,8 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**available_idle_states** | **List[str]** |  | [optional] 
 **energy_performance_available_preferences** | **List[str]** |  | [optional] 
 **energy_performance_preference** | **str** |  | [optional] 
+**frequency_boosting** | **str** |  | [optional] 
+**halt_polling** | **str** |  | [optional] 
+**max_idle_state** | **str** |  | [optional] 
 **scaling_available_governors** | **List[str]** |  | [optional] 
 **scaling_driver** | **str** |  | [optional] 
 **scaling_governor** | **str** |  | [optional] 

@@ -41,12 +41,12 @@ from pyincusd.models.storage_pool_buckets_get_recursion2200_response import Stor
 from pyincusd.models.storage_pool_get200_response import StoragePoolGet200Response
 from pyincusd.models.storage_pool_put import StoragePoolPut
 from pyincusd.models.storage_pool_resources200_response import StoragePoolResources200Response
+from pyincusd.models.storage_pool_volume_snapshot_type_state_get200_response import StoragePoolVolumeSnapshotTypeStateGet200Response
 from pyincusd.models.storage_pool_volume_type_bitmap_get200_response import StoragePoolVolumeTypeBitmapGet200Response
 from pyincusd.models.storage_pool_volume_type_bitmaps_get200_response import StoragePoolVolumeTypeBitmapsGet200Response
 from pyincusd.models.storage_pool_volume_type_bitmaps_get_recursion1200_response import StoragePoolVolumeTypeBitmapsGetRecursion1200Response
 from pyincusd.models.storage_pool_volume_type_get200_response import StoragePoolVolumeTypeGet200Response
 from pyincusd.models.storage_pool_volume_type_get_recursion1200_response import StoragePoolVolumeTypeGetRecursion1200Response
-from pyincusd.models.storage_pool_volume_type_state_get200_response import StoragePoolVolumeTypeStateGet200Response
 from pyincusd.models.storage_pool_volumes_get200_response import StoragePoolVolumesGet200Response
 from pyincusd.models.storage_pool_volumes_type_backup_get200_response import StoragePoolVolumesTypeBackupGet200Response
 from pyincusd.models.storage_pool_volumes_type_backups_get200_response import StoragePoolVolumesTypeBackupsGet200Response
@@ -8684,6 +8684,360 @@ class StorageApi:
 
 
     @validate_call
+    async def storage_pool_volume_snapshot_type_state_get(
+        self,
+        pool_name: Annotated[StrictStr, Field(description="Storage pool name")],
+        type: Annotated[StrictStr, Field(description="Storage volume type")],
+        volume_name: Annotated[StrictStr, Field(description="Storage volume name")],
+        snapshot_name: Annotated[StrictStr, Field(description="Snapshot name")],
+        project: Annotated[Optional[StrictStr], Field(description="Project name")] = None,
+        target: Annotated[Optional[StrictStr], Field(description="Cluster member name")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> StoragePoolVolumeSnapshotTypeStateGet200Response:
+        """Get the storage volume snapshot state
+
+        Gets a specific storage volume snapshot state (usage data).
+
+        :param pool_name: Storage pool name (required)
+        :type pool_name: str
+        :param type: Storage volume type (required)
+        :type type: str
+        :param volume_name: Storage volume name (required)
+        :type volume_name: str
+        :param snapshot_name: Snapshot name (required)
+        :type snapshot_name: str
+        :param project: Project name
+        :type project: str
+        :param target: Cluster member name
+        :type target: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._storage_pool_volume_snapshot_type_state_get_serialize(
+            pool_name=pool_name,
+            type=type,
+            volume_name=volume_name,
+            snapshot_name=snapshot_name,
+            project=project,
+            target=target,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "StoragePoolVolumeSnapshotTypeStateGet200Response",
+            '400': "ServerGet400Response",
+            '403': "ServerGet403Response",
+            '404': "ServerGet404Response",
+            '409': "ServerGet409Response",
+            '500': "ServerGet500Response",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def storage_pool_volume_snapshot_type_state_get_with_http_info(
+        self,
+        pool_name: Annotated[StrictStr, Field(description="Storage pool name")],
+        type: Annotated[StrictStr, Field(description="Storage volume type")],
+        volume_name: Annotated[StrictStr, Field(description="Storage volume name")],
+        snapshot_name: Annotated[StrictStr, Field(description="Snapshot name")],
+        project: Annotated[Optional[StrictStr], Field(description="Project name")] = None,
+        target: Annotated[Optional[StrictStr], Field(description="Cluster member name")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[StoragePoolVolumeSnapshotTypeStateGet200Response]:
+        """Get the storage volume snapshot state
+
+        Gets a specific storage volume snapshot state (usage data).
+
+        :param pool_name: Storage pool name (required)
+        :type pool_name: str
+        :param type: Storage volume type (required)
+        :type type: str
+        :param volume_name: Storage volume name (required)
+        :type volume_name: str
+        :param snapshot_name: Snapshot name (required)
+        :type snapshot_name: str
+        :param project: Project name
+        :type project: str
+        :param target: Cluster member name
+        :type target: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._storage_pool_volume_snapshot_type_state_get_serialize(
+            pool_name=pool_name,
+            type=type,
+            volume_name=volume_name,
+            snapshot_name=snapshot_name,
+            project=project,
+            target=target,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "StoragePoolVolumeSnapshotTypeStateGet200Response",
+            '400': "ServerGet400Response",
+            '403': "ServerGet403Response",
+            '404': "ServerGet404Response",
+            '409': "ServerGet409Response",
+            '500': "ServerGet500Response",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def storage_pool_volume_snapshot_type_state_get_without_preload_content(
+        self,
+        pool_name: Annotated[StrictStr, Field(description="Storage pool name")],
+        type: Annotated[StrictStr, Field(description="Storage volume type")],
+        volume_name: Annotated[StrictStr, Field(description="Storage volume name")],
+        snapshot_name: Annotated[StrictStr, Field(description="Snapshot name")],
+        project: Annotated[Optional[StrictStr], Field(description="Project name")] = None,
+        target: Annotated[Optional[StrictStr], Field(description="Cluster member name")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get the storage volume snapshot state
+
+        Gets a specific storage volume snapshot state (usage data).
+
+        :param pool_name: Storage pool name (required)
+        :type pool_name: str
+        :param type: Storage volume type (required)
+        :type type: str
+        :param volume_name: Storage volume name (required)
+        :type volume_name: str
+        :param snapshot_name: Snapshot name (required)
+        :type snapshot_name: str
+        :param project: Project name
+        :type project: str
+        :param target: Cluster member name
+        :type target: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._storage_pool_volume_snapshot_type_state_get_serialize(
+            pool_name=pool_name,
+            type=type,
+            volume_name=volume_name,
+            snapshot_name=snapshot_name,
+            project=project,
+            target=target,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "StoragePoolVolumeSnapshotTypeStateGet200Response",
+            '400': "ServerGet400Response",
+            '403': "ServerGet403Response",
+            '404': "ServerGet404Response",
+            '409': "ServerGet409Response",
+            '500': "ServerGet500Response",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _storage_pool_volume_snapshot_type_state_get_serialize(
+        self,
+        pool_name,
+        type,
+        volume_name,
+        snapshot_name,
+        project,
+        target,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if pool_name is not None:
+            _path_params['poolName'] = pool_name
+        if type is not None:
+            _path_params['type'] = type
+        if volume_name is not None:
+            _path_params['volumeName'] = volume_name
+        if snapshot_name is not None:
+            _path_params['snapshotName'] = snapshot_name
+        # process the query parameters
+        if project is not None:
+            
+            _query_params.append(('project', project))
+            
+        if target is not None:
+            
+            _query_params.append(('target', target))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots/{snapshotName}/state',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def storage_pool_volume_type_bitmap_get(
         self,
         pool_name: Annotated[StrictStr, Field(description="Storage pool name")],
@@ -14350,7 +14704,7 @@ class StorageApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> StoragePoolVolumeTypeStateGet200Response:
+    ) -> StoragePoolVolumeSnapshotTypeStateGet200Response:
         """Get the storage volume state
 
         Gets a specific storage volume state (usage data).
@@ -14400,7 +14754,7 @@ class StorageApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "StoragePoolVolumeTypeStateGet200Response",
+            '200': "StoragePoolVolumeSnapshotTypeStateGet200Response",
             '400': "ServerGet400Response",
             '403': "ServerGet403Response",
             '404': "ServerGet404Response",
@@ -14438,7 +14792,7 @@ class StorageApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[StoragePoolVolumeTypeStateGet200Response]:
+    ) -> ApiResponse[StoragePoolVolumeSnapshotTypeStateGet200Response]:
         """Get the storage volume state
 
         Gets a specific storage volume state (usage data).
@@ -14488,7 +14842,7 @@ class StorageApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "StoragePoolVolumeTypeStateGet200Response",
+            '200': "StoragePoolVolumeSnapshotTypeStateGet200Response",
             '400': "ServerGet400Response",
             '403': "ServerGet403Response",
             '404': "ServerGet404Response",
@@ -14576,7 +14930,7 @@ class StorageApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "StoragePoolVolumeTypeStateGet200Response",
+            '200': "StoragePoolVolumeSnapshotTypeStateGet200Response",
             '400': "ServerGet400Response",
             '403': "ServerGet403Response",
             '404': "ServerGet404Response",

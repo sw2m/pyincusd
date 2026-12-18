@@ -36,14 +36,16 @@ class SystemNetworkEthernet(BaseModel):
     disable_ipv6_tso: Optional[StrictBool] = None
     half_duplex: Optional[StrictBool] = None
     rx_buffer_size: Optional[StrictStr] = None
+    rx_coalesce: Optional[StrictStr] = None
     rx_jumbo_buffer_size: Optional[StrictStr] = None
     rx_mini_buffer_size: Optional[StrictStr] = None
     speed: Optional[StrictInt] = None
     tx_buffer_size: Optional[StrictStr] = None
+    tx_coalesce: Optional[StrictStr] = None
     wakeonlan: Optional[StrictBool] = None
     wakeonlan_modes: Optional[List[StrictStr]] = None
     wakeonlan_password: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["advertise", "disable_energy_efficient", "disable_gro", "disable_gso", "disable_ipv4_tso", "disable_ipv6_tso", "half_duplex", "rx_buffer_size", "rx_jumbo_buffer_size", "rx_mini_buffer_size", "speed", "tx_buffer_size", "wakeonlan", "wakeonlan_modes", "wakeonlan_password"]
+    __properties: ClassVar[List[str]] = ["advertise", "disable_energy_efficient", "disable_gro", "disable_gso", "disable_ipv4_tso", "disable_ipv6_tso", "half_duplex", "rx_buffer_size", "rx_coalesce", "rx_jumbo_buffer_size", "rx_mini_buffer_size", "speed", "tx_buffer_size", "tx_coalesce", "wakeonlan", "wakeonlan_modes", "wakeonlan_password"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,10 +106,12 @@ class SystemNetworkEthernet(BaseModel):
             "disable_ipv6_tso": obj.get("disable_ipv6_tso"),
             "half_duplex": obj.get("half_duplex"),
             "rx_buffer_size": obj.get("rx_buffer_size"),
+            "rx_coalesce": obj.get("rx_coalesce"),
             "rx_jumbo_buffer_size": obj.get("rx_jumbo_buffer_size"),
             "rx_mini_buffer_size": obj.get("rx_mini_buffer_size"),
             "speed": obj.get("speed"),
             "tx_buffer_size": obj.get("tx_buffer_size"),
+            "tx_coalesce": obj.get("tx_coalesce"),
             "wakeonlan": obj.get("wakeonlan"),
             "wakeonlan_modes": obj.get("wakeonlan_modes"),
             "wakeonlan_password": obj.get("wakeonlan_password")

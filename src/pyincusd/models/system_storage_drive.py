@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from pyincusd.models.system_storage_drive_queue import SystemStorageDriveQueue
 from pyincusd.models.system_storage_drive_smart import SystemStorageDriveSMART
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,13 +40,15 @@ class SystemStorageDrive(BaseModel):
     model_family: Optional[StrictStr] = None
     model_name: Optional[StrictStr] = None
     multipath: Optional[StrictBool] = None
+    queue: Optional[SystemStorageDriveQueue] = None
     remote: Optional[StrictBool] = None
     removable: Optional[StrictBool] = None
     serial_number: Optional[StrictStr] = None
     smart: Optional[SystemStorageDriveSMART] = None
+    transport: Optional[StrictStr] = None
     wwn: Optional[StrictStr] = None
     wwn_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["boot", "bus", "capacity_in_bytes", "encrypted", "encrypted_id", "id", "member_pool", "model_family", "model_name", "multipath", "remote", "removable", "serial_number", "smart", "wwn", "wwn_id"]
+    __properties: ClassVar[List[str]] = ["boot", "bus", "capacity_in_bytes", "encrypted", "encrypted_id", "id", "member_pool", "model_family", "model_name", "multipath", "queue", "remote", "removable", "serial_number", "smart", "transport", "wwn", "wwn_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +89,9 @@ class SystemStorageDrive(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of queue
+        if self.queue:
+            _dict['queue'] = self.queue.to_dict()
         # override the default output from pydantic by calling `to_dict()` of smart
         if self.smart:
             _dict['smart'] = self.smart.to_dict()
@@ -111,10 +117,12 @@ class SystemStorageDrive(BaseModel):
             "model_family": obj.get("model_family"),
             "model_name": obj.get("model_name"),
             "multipath": obj.get("multipath"),
+            "queue": SystemStorageDriveQueue.from_dict(obj["queue"]) if obj.get("queue") is not None else None,
             "remote": obj.get("remote"),
             "removable": obj.get("removable"),
             "serial_number": obj.get("serial_number"),
             "smart": SystemStorageDriveSMART.from_dict(obj["smart"]) if obj.get("smart") is not None else None,
+            "transport": obj.get("transport"),
             "wwn": obj.get("wwn"),
             "wwn_id": obj.get("wwn_id")
         })

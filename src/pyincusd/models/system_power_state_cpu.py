@@ -28,12 +28,16 @@ class SystemPowerStateCPU(BaseModel):
     """
     SystemPowerStateCPU
     """ # noqa: E501
+    available_idle_states: Optional[List[StrictStr]] = None
     energy_performance_available_preferences: Optional[List[StrictStr]] = None
     energy_performance_preference: Optional[StrictStr] = None
+    frequency_boosting: Optional[StrictStr] = None
+    halt_polling: Optional[StrictStr] = None
+    max_idle_state: Optional[StrictStr] = None
     scaling_available_governors: Optional[List[StrictStr]] = None
     scaling_driver: Optional[StrictStr] = None
     scaling_governor: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["energy_performance_available_preferences", "energy_performance_preference", "scaling_available_governors", "scaling_driver", "scaling_governor"]
+    __properties: ClassVar[List[str]] = ["available_idle_states", "energy_performance_available_preferences", "energy_performance_preference", "frequency_boosting", "halt_polling", "max_idle_state", "scaling_available_governors", "scaling_driver", "scaling_governor"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,8 +90,12 @@ class SystemPowerStateCPU(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "available_idle_states": obj.get("available_idle_states"),
             "energy_performance_available_preferences": obj.get("energy_performance_available_preferences"),
             "energy_performance_preference": obj.get("energy_performance_preference"),
+            "frequency_boosting": obj.get("frequency_boosting"),
+            "halt_polling": obj.get("halt_polling"),
+            "max_idle_state": obj.get("max_idle_state"),
             "scaling_available_governors": obj.get("scaling_available_governors"),
             "scaling_driver": obj.get("scaling_driver"),
             "scaling_governor": obj.get("scaling_governor")

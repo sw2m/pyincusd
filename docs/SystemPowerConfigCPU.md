@@ -6,6 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **energy_performance_preference** | **str** |  | [optional] 
+**frequency_boosting** | **str** |  | [optional] 
+**halt_polling** | **str** |  | [optional] 
+**max_idle_state** | **str** |  | [optional] 
 **scaling_governor** | **str** |  | [optional] 
 
 ## Example
